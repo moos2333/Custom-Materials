@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "normal": { "model": "custommaterials:ore_shiny" }
+  }
+}
