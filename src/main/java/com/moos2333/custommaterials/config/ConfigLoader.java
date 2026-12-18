@@ -169,7 +169,6 @@ public final class ConfigLoader {
         return "{\n"
                 + "  \"schemaVersion\": 3,\n"
                 + "  \"settings\": {\n"
-                + "    \"enableOreGeneration\": false,\n"
                 + "    \"generateCraftingRecipes\": true,\n"
                 + "    \"generateSmeltingRecipes\": true\n"
                 + "  },\n"
@@ -184,6 +183,16 @@ public final class ConfigLoader {
                 + "      \"smeltOutput\": \"ingot\",\n"
                 + "      \"smeltXP\": 0.7,\n"
                 + "      \"recipes\": { \"nugget\": true, \"storage\": true, \"smelt\": true }\n"
+                + "    },\n"
+                + "    {\n"
+                + "      \"key\": \"titanium\",\n"
+                + "      \"displayName\": \"Titanium\",\n"
+                + "      \"color\": \"#B8BCC4\",\n"
+                + "      \"forms\": [\"ingot\", \"nugget\", \"block\", \"ore\"],\n"
+                + "      \"shiny\": true,\n"
+                + "      \"smeltOutput\": \"ingot\",\n"
+                + "      \"smeltXP\": 0.9,\n"
+                + "      \"recipes\": { \"nugget\": true, \"storage\": true, \"smelt\": true }\n"
                 + "    }\n"
                 + "  ]\n"
                 + "}\n";
@@ -197,13 +206,8 @@ public final class ConfigLoader {
     }
 
     public static final class Settings {
-        public Boolean enableOreGeneration = false;
         public Boolean generateCraftingRecipes = true;
         public Boolean generateSmeltingRecipes = true;
-
-        public boolean enableOreGeneration() {
-            return enableOreGeneration != null && enableOreGeneration;
-        }
 
         public boolean generateCraftingRecipes() {
             return generateCraftingRecipes == null || generateCraftingRecipes;

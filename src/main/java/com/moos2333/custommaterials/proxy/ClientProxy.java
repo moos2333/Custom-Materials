@@ -73,7 +73,9 @@ public final class ClientProxy extends ServerProxy {
             return;
         }
         Minecraft.getMinecraft().getItemColors().registerItemColorHandler(
-                (stack, tintIndex) -> MaterialRegistry.itemColor(stack.getItemDamage()),
+                (stack, tintIndex) -> tintIndex == 1
+                        ? 0xFFFFFF
+                        : MaterialRegistry.itemColor(stack.getItemDamage()),
                 MaterialRegistry.item);
         Minecraft.getMinecraft().getItemColors().registerItemColorHandler(
                 (stack, tintIndex) -> tintIndex == 1

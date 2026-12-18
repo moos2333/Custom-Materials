@@ -3,11 +3,12 @@
 ## [0.1.1] - 2026-12-13
 
 ### Added
-- Material-level `shiny` switch: shiny ingots and ores use tinted highlight overlays derived from vanilla textures.
+- Material-level `shiny` switch: shiny ores use a highlight overlay; shiny ingots layer a separate highlight over the standard ingot instead of replacing it.
 - All grayscale templates are generated from vanilla textures, with no third-party assets bundled.
 - Custom metal blocks and ores are explicitly listed in the mod creative tab.
 - Optimized metadata allocation to O(1) conflict checks and avoided redundant config writes on unchanged loads.
 - Removed build-only OreDictionary name arrays from retained state; split item color handlers so ore stone layers stay uncolored.
+- Removed the unused `enableOreGeneration` setting and added a `shiny` titanium example to the default config.
 
 ## [0.1.0] - 2026-12-08
 
