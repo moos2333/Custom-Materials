@@ -9,6 +9,7 @@
 - Optimized metadata allocation to O(1) conflict checks and avoided redundant config writes on unchanged loads.
 - Removed build-only OreDictionary name arrays from retained state; split item color handlers so ore stone layers stay uncolored.
 - Removed the unused `enableOreGeneration` setting and added a `shiny` titanium example to the default config.
+- Split storage block textures: normal metals use a vanilla iron-block-derived grayscale, shiny metals keep the former gold/diamond-block-derived texture.
 
 ## [0.1.0] - 2026-12-08
 

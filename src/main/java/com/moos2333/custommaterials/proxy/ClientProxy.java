@@ -15,9 +15,11 @@ public final class ClientProxy extends ServerProxy {
     private static final ModelResourceLocation INGOT_SHINY = new ModelResourceLocation(CustomMaterials.MOD_ID + ":ingot_shiny", "inventory");
     private static final ModelResourceLocation NUGGET = new ModelResourceLocation(CustomMaterials.MOD_ID + ":nugget", "inventory");
     private static final ModelResourceLocation STORAGE = new ModelResourceLocation(CustomMaterials.MOD_ID + ":storage", "normal");
+    private static final ModelResourceLocation STORAGE_SHINY = new ModelResourceLocation(CustomMaterials.MOD_ID + ":storage_shiny", "normal");
     private static final ModelResourceLocation ORE = new ModelResourceLocation(CustomMaterials.MOD_ID + ":ore", "normal");
     private static final ModelResourceLocation ORE_SHINY = new ModelResourceLocation(CustomMaterials.MOD_ID + ":ore_shiny", "normal");
     private static final ModelResourceLocation STORAGE_ITEM = new ModelResourceLocation(CustomMaterials.MOD_ID + ":storage", "inventory");
+    private static final ModelResourceLocation STORAGE_SHINY_ITEM = new ModelResourceLocation(CustomMaterials.MOD_ID + ":storage_shiny", "inventory");
     private static final ModelResourceLocation ORE_ITEM = new ModelResourceLocation(CustomMaterials.MOD_ID + ":ore", "inventory");
     private static final ModelResourceLocation ORE_SHINY_ITEM = new ModelResourceLocation(CustomMaterials.MOD_ID + ":ore_shiny", "inventory");
 
@@ -40,7 +42,7 @@ public final class ClientProxy extends ServerProxy {
             ModelLoader.setCustomModelResourceLocation(MaterialRegistry.item, meta, model);
         }
 
-        ModelLoader.registerItemVariants(MaterialRegistry.itemBlock, STORAGE_ITEM, ORE_ITEM, ORE_SHINY_ITEM);
+        ModelLoader.registerItemVariants(MaterialRegistry.itemBlock, STORAGE_ITEM, STORAGE_SHINY_ITEM, ORE_ITEM, ORE_SHINY_ITEM);
         for (int meta = 0; meta < MaterialRegistry.blockStacks.length; meta++) {
             if (MaterialRegistry.blockStacks[meta].isEmpty()) {
                 continue;
@@ -49,7 +51,7 @@ public final class ClientProxy extends ServerProxy {
             if ("ore".equals(MaterialRegistry.blockForm(meta))) {
                 model = MaterialRegistry.blockShiny(meta) ? ORE_SHINY_ITEM : ORE_ITEM;
             } else {
-                model = STORAGE_ITEM;
+                model = MaterialRegistry.blockShiny(meta) ? STORAGE_SHINY_ITEM : STORAGE_ITEM;
             }
             ModelLoader.setCustomModelResourceLocation(MaterialRegistry.itemBlock, meta, model);
         }
@@ -62,7 +64,7 @@ public final class ClientProxy extends ServerProxy {
                 if ("ore".equals(MaterialRegistry.blockForm(variant))) {
                     return MaterialRegistry.blockShiny(variant) ? ORE_SHINY : ORE;
                 }
-                return STORAGE;
+                return MaterialRegistry.blockShiny(variant) ? STORAGE_SHINY : STORAGE;
             }
         });
     }
